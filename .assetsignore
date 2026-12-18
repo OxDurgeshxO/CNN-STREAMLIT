@@ -1,0 +1,6 @@
+# Allowlist: upload only the files index.html loads.
+/*
+!/index.html
+!/app.py
+!/model_weights.npz
+!/sample_images
