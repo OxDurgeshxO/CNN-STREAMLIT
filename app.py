@@ -21,7 +21,6 @@ CLASS_EMOJIS = ["👕", "👖", "🧶", "👗", "🧥", "👡", "👔", "👟", 
 
 # ── Sidebar Architecture & Specs ─────────────────────────────────────────────
 with st.sidebar:
-    st.info("🏷️ BETA AUDIT PREVIEW - Live Verification Mode")
     st.markdown("### 🧠 CNN Architecture")
     st.caption("Deep CNN trained on 60,000 Fashion-MNIST images")
     st.table({
@@ -31,7 +30,7 @@ with st.sidebar:
     st.markdown("### ⚡ Inference Engine")
     st.success("Native Vectorized Engine · < 5ms Latency · Zero-Dependency")
     st.markdown("### 📊 Metrics")
-    st.metric(label="Test Accuracy", value="~91.4%")
+    st.metric(label="Test Accuracy", value="89.3%")
     st.metric(label="Inference Latency", value="< 5ms")
     st.markdown("---")
     st.caption("Candidate: Durgesh Dutt Sinha (@OxDurgeshxO) · MCA (AIML)")
@@ -105,7 +104,6 @@ def predict_fashion(img_28x28, w):
 
 # ── Main Header ──────────────────────────────────────────────────────────────
 st.title("👗 Fashion MNIST Image Classifier")
-st.markdown("`🏷️ BETA AUDIT PREVIEW`")
 st.write(
     "Upload a clothing photo (JPG/PNG) or pick one of the sample test items. "
     "The CNN normalizes it to 28×28 grayscale, detects background contrast, and performs real-time classification."

@@ -7,7 +7,7 @@
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://cnn-fashion-classifier.durgeshdsinha.workers.dev/)
 [![Python Version](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg)](https://github.com/OxDurgeshxO/CNN-STREAMLIT)
-[![Test Accuracy](https://img.shields.io/badge/test%20accuracy-~91.4%25-brightgreen.svg)](https://github.com/OxDurgeshxO/CNN-STREAMLIT)
+[![Test Accuracy](https://img.shields.io/badge/test%20accuracy-89.3%25-brightgreen.svg)](https://github.com/OxDurgeshxO/CNN-STREAMLIT)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 An end-to-end Deep Learning and Computer Vision web application built with **Streamlit**, **NumPy**, and **Plotly**. The application classifies user-uploaded clothing photos and sketches into 10 distinct Fashion MNIST categories in real-time.

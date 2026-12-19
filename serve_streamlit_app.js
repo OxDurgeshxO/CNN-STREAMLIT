@@ -361,7 +361,7 @@ const HTML_CONTENT = `<!DOCTYPE html>
         <tbody>
           <tr><td>Dataset</td><td>Fashion-MNIST (60k)</td></tr>
           <tr><td>Optimizer</td><td>Adam + ReduceLROnPlateau</td></tr>
-          <tr><td>Test Acc</td><td><strong>~91.4%</strong></td></tr>
+          <tr><td>Test Acc</td><td><strong>89.3%</strong></td></tr>
           <tr><td>Inference</td><td>&lt; 35ms (Real-time)</td></tr>
         </tbody>
       </table>
