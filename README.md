@@ -19,7 +19,7 @@ An end-to-end Deep Learning and Computer Vision web application built with **Str
 ## 🌟 Highlights & Features
 
 - **⚡ Zero-Dependency High-Speed Inference**: Powered by a custom vectorized NumPy CNN forward pass (`np.lib.stride_tricks.as_strided` and `np.tensordot`), executing full deep inference in **< 5ms** with zero heavy framework bloat.
-- **🌐 Universal Python Compatibility**: Completely immune to Python 3.14+ C-extension wheel deprecations — installs and boots on Streamlit Cloud in seconds.
+- **🌐 Universal Python Compatibility**: Completely immune to Python 3.14+ C-extension wheel deprecations — installs in seconds, and the same app runs fully in the browser via stlite (Pyodide) on Cloudflare Workers.
 - **🎨 Interactive Streamlit UI**: Real-time image upload, sample gallery with instant 1-click testing, dynamic Plotly horizontal probability bar charts, and tensor inspection expanders.
 - **🖼️ Smart Preprocessing Pipeline**:
   - Automatic RGBA white-canvas compositing for transparent PNGs.
@@ -136,4 +136,4 @@ CNN-STREAMLIT/
 
 **Durgesh Dutt Sinha**  
 - **GitHub:** [@OxDurgeshxO](https://github.com/OxDurgeshxO)  
-- **Live Streamlit App:** [cnn-app-dmfd7b76fxyrnvrhzpkgay.streamlit.app](https://cnn-fashion-classifier.durgeshdsinha.workers.dev/)
+- **Live App (runs in your browser via stlite):** [cnn-fashion-classifier.durgeshdsinha.workers.dev](https://cnn-fashion-classifier.durgeshdsinha.workers.dev/)
