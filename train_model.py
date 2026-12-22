@@ -1,11 +1,11 @@
 """train_model.py
 
-Standalone script to train the Fashion MNIST CNN and save the model.
-Run this once before launching the Streamlit app:
+Standalone script to retrain the Fashion MNIST CNN that app.py runs.
+Optional: the repository already ships trained weights.
 
     python train_model.py
 
-Outputs: fashion_mnist_cnn.keras
+Outputs: model_weights.npz (replaces the shipped weights)
 """
 
 import random
@@ -24,7 +24,7 @@ np.random.seed(42)
 NUM_CLASSES = 10
 EPOCHS = 20
 BATCH_SIZE = 64
-MODEL_PATH = "fashion_mnist_cnn.keras"
+WEIGHTS_PATH = "model_weights.npz"
 
 # ── Load & preprocess ────────────────────────────────────────────────────────
 (x_train, y_train), (x_test, y_test) = fashion_mnist.load_data()
@@ -66,27 +66,16 @@ val_dataset = (
 )
 
 # ── Model architecture ───────────────────────────────────────────────────────
-# CNN Architecture:
-# Input (28x28x1)
-# └─ Conv2D(32, 3x3, relu) + BatchNorm -> MaxPool(2x2)
-# └─ Conv2D(64, 3x3, relu) + BatchNorm -> MaxPool(2x2)
-# └─ Conv2D(128, 3x3, relu) + BatchNorm
-# └─ Flatten
-# └─ Dense(256, relu) -> Dropout(0.5)
-# └─ Dense(10, softmax)
+# Must stay identical to predict_fashion() in app.py, which reads the weights by position:
+# Conv2D(32) -> MaxPool -> Conv2D(64) -> MaxPool -> Flatten (1600) -> Dense(64) -> Dense(10)
 model = models.Sequential([
     tf.keras.Input(shape=(28, 28, 1)),
-    layers.Conv2D(32, (3, 3), activation="relu", padding="same"),
-    layers.BatchNormalization(),
+    layers.Conv2D(32, (3, 3), activation="relu"),
     layers.MaxPooling2D((2, 2)),
-    layers.Conv2D(64, (3, 3), activation="relu", padding="same"),
-    layers.BatchNormalization(),
+    layers.Conv2D(64, (3, 3), activation="relu"),
     layers.MaxPooling2D((2, 2)),
-    layers.Conv2D(128, (3, 3), activation="relu", padding="same"),
-    layers.BatchNormalization(),
     layers.Flatten(),
-    layers.Dense(256, activation="relu"),
-    layers.Dropout(0.5),
+    layers.Dense(64, activation="relu"),
     layers.Dense(NUM_CLASSES, activation="softmax"),
 ])
 
@@ -119,5 +108,5 @@ print(f"\nTest Accuracy : {test_acc:.4f}")
 print(f"Test Loss     : {test_loss:.4f}")
 
 # ── Save ─────────────────────────────────────────────────────────────────────
-model.save(MODEL_PATH)
-print(f"\nModel saved → {MODEL_PATH}")
+np.savez(WEIGHTS_PATH, *model.get_weights())  # arr_0 … arr_7, the names app.py expects
+print(f"\nWeights saved → {WEIGHTS_PATH}")
