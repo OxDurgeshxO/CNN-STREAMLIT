@@ -10,7 +10,9 @@
 [![Test Accuracy](https://img.shields.io/badge/test%20accuracy-89.3%25-brightgreen.svg)](https://github.com/OxDurgeshxO/CNN-STREAMLIT)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-An end-to-end Deep Learning and Computer Vision web application built with **Streamlit**, **NumPy**, and **Plotly**. The application classifies user-uploaded clothing photos and sketches into 10 distinct Fashion MNIST categories in real-time.
+An end-to-end Deep Learning and Computer Vision web application built with **Streamlit**, **NumPy**, and **Plotly**. The application classifies Fashion-MNIST style images into 10 clothing categories.
+
+> **Photo upload is experimental.** The model was trained only on Fashion-MNIST: small, centred, upright items on a black background. It often misreads real photos, sometimes with high confidence.
 
 🌐 **Live Streamlit App:** [https://cnn-fashion-classifier.durgeshdsinha.workers.dev/](https://cnn-fashion-classifier.durgeshdsinha.workers.dev/)
 
@@ -24,25 +26,27 @@ An end-to-end Deep Learning and Computer Vision web application built with **Str
 - **🖼️ Smart Preprocessing Pipeline**:
   - Automatic RGBA white-canvas compositing for transparent PNGs.
   - Bicubic/Lanczos spatial downsampling to 28×28 grayscale.
-  - Mean-luminance background contrast detection with automatic pixel inversion (ensuring real-world white-background photos match the model's dark-background training distribution).
-- **📦 Pre-bundled Weights & Samples**: Pre-trained weights (`model_weights.npz`) and 7 test images are committed directly to the repository — **no prerequisite training needed to run immediately**.
+  - Background check on the four image corners, which inverts images with a light background so they match the dark background the model was trained on.
+- **📦 Pre-bundled Weights & Samples**: Pre-trained weights (`model_weights.npz`) and 7 sample images (taken from the Fashion-MNIST training set) are committed directly to the repository — **no prerequisite training needed to run immediately**.
 
 ---
 
 ## 🏷️ Supported Categories (Fashion MNIST)
 
-| Index | Category | Emoji | Typical Accuracy |
+| Index | Category | Emoji | Test images recognised |
 |:---:|:---|:---:|:---:|
-| 0 | T-shirt/top | 👕 | ~90% |
-| 1 | Trouser | 👖 | ~98% |
-| 2 | Pullover | 🧶 | ~88% |
-| 3 | Dress | 👗 | ~92% |
-| 4 | Coat | 🧥 | ~89% |
-| 5 | Sandal | 👡 | ~97% |
-| 6 | Shirt | 👔 | ~82% |
-| 7 | Sneaker | 👟 | ~96% |
-| 8 | Bag | 👜 | ~98% |
-| 9 | Ankle boot | 👢 | ~97% |
+| 0 | T-shirt/top | 👕 | 82.1% |
+| 1 | Trouser | 👖 | 96.4% |
+| 2 | Pullover | 🧶 | 88.2% |
+| 3 | Dress | 👗 | 92.9% |
+| 4 | Coat | 🧥 | 83.4% |
+| 5 | Sandal | 👡 | 94.1% |
+| 6 | Shirt | 👔 | 65.5% |
+| 7 | Sneaker | 👟 | 98.6% |
+| 8 | Bag | 👜 | 97.9% |
+| 9 | Ankle boot | 👢 | 93.8% |
+
+Measured on all 10,000 Fashion-MNIST test images (89.3% overall). Shirts are the weakest class. These figures do not apply to real photos.
 
 ---
 
@@ -114,7 +118,7 @@ This script downloads Fashion MNIST via `tf.keras.datasets`, executes training w
 CNN-STREAMLIT/
 ├── .streamlit/
 │   └── config.toml               # Streamlit styling & theme overrides
-├── sample_images/                # Pre-extracted test samples across categories
+├── sample_images/                # Samples from the Fashion-MNIST training set
 │   ├── Ankle_boot.png
 │   ├── Bag.png
 │   ├── Coat.png
