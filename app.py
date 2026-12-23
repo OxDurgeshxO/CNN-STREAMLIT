@@ -30,7 +30,7 @@ with st.sidebar:
     st.markdown("### ⚡ Inference Engine")
     st.success("Native Vectorized Engine · < 5ms Latency · Zero-Dependency")
     st.markdown("### 📊 Metrics")
-    st.metric(label="Test Accuracy", value="89.3%")
+    st.metric(label="Fashion-MNIST Test Accuracy", value="89.3%")
     st.metric(label="Inference Latency", value="< 5ms")
     st.markdown("---")
     st.caption("Candidate: Durgesh Dutt Sinha (@OxDurgeshxO) · MCA (AIML)")
@@ -102,11 +102,21 @@ def predict_fashion(img_28x28, w):
     return probs
 
 
+def invert_if_light_background(img):
+    """Return the 28x28 image (0 to 1) as a bright item on a dark background, like Fashion-MNIST.
+
+    Looks only at the four 3x3 corners. The average of the whole image also flips
+    large pale items that are already on black.
+    """
+    corners = np.concatenate([img[:3, :3], img[:3, -3:], img[-3:, :3], img[-3:, -3:]])
+    return 1.0 - img if corners.mean() > 0.5 else img
+
+
 # ── Main Header ──────────────────────────────────────────────────────────────
 st.title("👗 Fashion MNIST Image Classifier")
 st.write(
-    "Upload a clothing photo (JPG/PNG) or pick one of the sample test items. "
-    "The CNN normalizes it to 28×28 grayscale, detects background contrast, and performs real-time classification."
+    "Pick a sample or upload a Fashion-MNIST style image: one upright item, centred, filling the frame, on a plain background. "
+    "The app turns it into 28×28 grayscale and the CNN names the closest of 10 clothing classes."
 )
 
 # ── Sample Selection Quick Buttons ───────────────────────────────────────────
@@ -135,9 +145,13 @@ col_upload, col_preview = st.columns([1.2, 1])
 
 with col_upload:
     uploaded_file = st.file_uploader(
-        "Choose an image...",
+        "Upload an image (experimental)",
         type=["jpg", "jpeg", "png"],
-        help="Upload clear photos of clothing items"
+        help="Works best on Fashion-MNIST style images"
+    )
+    st.warning(
+        "Photo upload is experimental. The model has only seen Fashion-MNIST pictures, so it often "
+        "misreads real photos, sometimes with high confidence. The 89.3% accuracy does not apply to photos."
     )
     if st.session_state.get("active_sample") and uploaded_file is None:
         st.caption(f"Currently testing: `{os.path.basename(st.session_state['active_sample'])}`")
@@ -164,9 +178,7 @@ if active_image is not None:
     img_resized = clean_img.resize((28, 28), Image.Resampling.LANCZOS)
     img_array = np.array(img_resized).astype("float32") / 255.0
 
-    # Auto-inversion if background is bright (Fashion MNIST is bright subject on dark background)
-    if np.mean(img_array) > 0.5:
-        img_array = 1.0 - img_array
+    img_array = invert_if_light_background(img_array)
 
     with col_preview:
         with st.expander("👁️ View 28×28 Model Tensor Input"):
