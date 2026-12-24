@@ -29,7 +29,7 @@ def test_page_shows_the_answer_above_the_sample_buttons():
     page = AppTest.from_file("../app.py", default_timeout=60)  # relative to this file.run()
     assert not page.exception
     shown = [s.value for s in page.success]
-    assert any("T-shirt/top" in v for v in shown), f"{shown} {[type(n).__name__ for n in page.main]} {[w.value for w in page.warning]} {[e.value for e in page.error]}"
+    assert any("T-shirt/top" in v for v in shown), repr(page._tree)[:4000]
     kinds = [type(node).__name__ for node in page.main]
     assert kinds.index("Success") < kinds.index("Button")
 
