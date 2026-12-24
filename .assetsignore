@@ -2,5 +2,6 @@
 /*
 !/index.html
 !/app.py
+!/_headers
 !/model_weights.npz
 !/sample_images

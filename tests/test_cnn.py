@@ -1,23 +1,41 @@
-import os
 import runpy
-import pytest
+
 import numpy as np
+import pytest
+from PIL import Image
+from streamlit.testing.v1 import AppTest
 
-def test_model_weights_exist():
-    assert os.path.exists("model_weights.npz"), "Model weights file missing"
-    weights = np.load("model_weights.npz")
-    assert len(weights.files) > 0, "Model weights must contain arrays"
-
-def test_sample_images_exist():
-    assert os.path.exists("sample_images"), "sample_images directory missing"
-    samples = os.listdir("sample_images")
-    assert len(samples) > 0, "sample_images should not be empty"
+SAMPLES = {
+    "T-shirt": "T-shirt/top", "Trouser": "Trouser", "Pullover": "Pullover", "Dress": "Dress",
+    "Coat": "Coat", "Bag": "Bag", "Ankle_boot": "Ankle boot",
+}
 
 
 @pytest.fixture(scope="module")
-def invert():
-    """The function the app itself uses. Streamlit lets app.py run as a plain script."""
-    return runpy.run_path("app.py")["invert_if_light_background"]
+def app():
+    """The app's own functions and weights. Streamlit lets app.py run as a plain script."""
+    return runpy.run_path("app.py")
+
+
+@pytest.mark.parametrize("sample, expected", SAMPLES.items())
+def test_model_names_each_sample(app, sample, expected):
+    img = Image.open(f"sample_images/{sample}.png").convert("L").resize((28, 28), Image.Resampling.LANCZOS)
+    img = app["invert_if_light_background"](np.array(img).astype("float32") / 255.0)
+    probs = app["predict_fashion"](img, app["weights"])
+    assert app["CLASS_NAMES"][int(np.argmax(probs))] == expected
+
+
+def test_page_shows_the_answer_above_the_sample_buttons():
+    page = AppTest.from_file("app.py", default_timeout=60).run()
+    assert not page.exception
+    assert any("T-shirt/top" in s.value for s in page.success)
+    kinds = [type(node).__name__ for node in page.main]
+    assert kinds.index("Success") < kinds.index("Button")
+
+
+@pytest.fixture(scope="module")
+def invert(app):
+    return app["invert_if_light_background"]
 
 
 def item_on_background(item, background):
