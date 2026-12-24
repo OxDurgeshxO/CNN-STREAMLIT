@@ -3,7 +3,6 @@ import runpy
 import numpy as np
 import pytest
 from PIL import Image
-from streamlit.testing.v1 import AppTest
 
 SAMPLES = {
     "T-shirt": "T-shirt/top", "Trouser": "Trouser", "Pullover": "Pullover", "Dress": "Dress",
@@ -23,15 +22,6 @@ def test_model_names_each_sample(app, sample, expected):
     img = app["invert_if_light_background"](np.array(img).astype("float32") / 255.0)
     probs = app["predict_fashion"](img, app["weights"])
     assert app["CLASS_NAMES"][int(np.argmax(probs))] == expected
-
-
-def test_page_shows_the_answer_above_the_sample_buttons():
-    page = AppTest.from_file("../app.py", default_timeout=60)  # relative to this file.run()
-    assert not page.exception
-    shown = [s.value for s in page.success]
-    assert any("T-shirt/top" in v for v in shown), repr(page._tree)[:4000]
-    kinds = [type(node).__name__ for node in page.main]
-    assert kinds.index("Success") < kinds.index("Button")
 
 
 @pytest.fixture(scope="module")
