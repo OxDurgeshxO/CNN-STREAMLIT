@@ -22,13 +22,13 @@ CLASS_EMOJIS = ["👕", "👖", "🧶", "👗", "🧥", "👡", "👔", "👟", 
 # ── Sidebar Architecture & Specs ─────────────────────────────────────────────
 with st.sidebar:
     st.markdown("### 🧠 CNN Architecture")
-    st.caption("Deep CNN trained on 60,000 Fashion-MNIST images")
+    st.caption("Small CNN trained on Fashion-MNIST")
     st.table({
         "Layer": ["Input", "Conv2D_1", "MaxPool_1", "Conv2D_2", "MaxPool_2", "Flatten", "Dense_1", "Dense_2 (Output)"],
         "Details": ["28×28×1", "32 filters, 3×3 (ReLU)", "2×2 MaxPool", "64 filters, 3×3 (ReLU)", "2×2 MaxPool", "1600 features", "64 units (ReLU)", "10 units (Softmax)"]
     })
     st.markdown("### ⚡ Inference Engine")
-    st.success("Native Vectorized Engine · < 5ms Latency · Zero-Dependency")
+    st.success("Native Vectorized Engine · < 5ms Latency · No TensorFlow needed")
     st.markdown("### 📊 Metrics")
     st.metric(label="Fashion-MNIST Test Accuracy", value="89.3%")
     st.metric(label="Inference Latency", value="< 5ms")
@@ -118,6 +118,8 @@ st.write(
     "Pick a sample or upload a Fashion-MNIST style image: one upright item, centred, filling the frame, on a plain background. "
     "The app turns it into 28×28 grayscale and the CNN names the closest of 10 clothing classes."
 )
+# Filled after inference, so the answer shows here instead of below the buttons and preview.
+result_box = st.container()
 
 # ── Sample Selection Quick Buttons ───────────────────────────────────────────
 st.markdown("##### ⚡ Quick Test with Repository Samples:")
@@ -164,7 +166,7 @@ elif st.session_state.get("active_sample") and os.path.exists(st.session_state["
 
 if active_image is not None:
     with col_preview:
-        st.image(active_image, caption="Active Input Image", use_container_width=True)
+        st.image(active_image, caption="Active Input Image", width=200)
 
     # ── Image Preprocessing ──────────────────────────────────────────────────
     # Handle RGBA/transparency: composite on white canvas before grayscale conversion
@@ -190,7 +192,7 @@ if active_image is not None:
     winner_prob = float(predictions[winner_idx])
 
     # ── Prediction Banner ────────────────────────────────────────────────────
-    st.success(
+    result_box.success(
         f"### Predicted Class: **{CLASS_EMOJIS[winner_idx]} {CLASS_NAMES[winner_idx]}** "
         f"({winner_prob * 100:.1f}% confidence)"
     )

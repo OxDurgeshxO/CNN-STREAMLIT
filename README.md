@@ -6,7 +6,6 @@
 
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://cnn-fashion-classifier.durgeshdsinha.workers.dev/)
-[![Python Version](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg)](https://github.com/OxDurgeshxO/CNN-STREAMLIT)
 [![Test Accuracy](https://img.shields.io/badge/test%20accuracy-89.3%25-brightgreen.svg)](https://github.com/OxDurgeshxO/CNN-STREAMLIT)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -20,8 +19,8 @@ An end-to-end Deep Learning and Computer Vision web application built with **Str
 
 ## 🌟 Highlights & Features
 
-- **⚡ Zero-Dependency High-Speed Inference**: Powered by a custom vectorized NumPy CNN forward pass (`np.lib.stride_tricks.as_strided` and `np.tensordot`), executing full deep inference in **< 5ms** with zero heavy framework bloat.
-- **🌐 Universal Python Compatibility**: Completely immune to Python 3.14+ C-extension wheel deprecations — installs in seconds, and the same app runs fully in the browser via stlite (Pyodide) on Cloudflare Workers.
+- **⚡ Fast inference without TensorFlow**: Powered by a custom vectorized NumPy CNN forward pass (`np.lib.stride_tricks.as_strided` and `np.tensordot`), executing full deep inference in **< 5ms**.
+- **🌐 Runs in the browser**: The same app runs fully in the browser via stlite (Pyodide) on Cloudflare Workers.
 - **🎨 Interactive Streamlit UI**: Real-time image upload, sample gallery with instant 1-click testing, dynamic Plotly horizontal probability bar charts, and tensor inspection expanders.
 - **🖼️ Smart Preprocessing Pipeline**:
   - Automatic RGBA white-canvas compositing for transparent PNGs.
@@ -52,7 +51,7 @@ Measured on all 10,000 Fashion-MNIST test images (89.3% overall). Shirts are the
 
 ## 🧠 Neural Network Architecture
 
-The model was trained on 60,000 Fashion MNIST examples and evaluated against 10,000 unseen test images:
+The model was trained on Fashion-MNIST training images and evaluated against its 10,000 test images:
 
 ```mermaid
 graph LR
@@ -103,7 +102,7 @@ Open your browser at `http://localhost:8501`.
 
 ## 🔬 Standalone Training (Optional)
 
-If you wish to train the model from scratch using TensorFlow/Keras:
+The committed weights were made before the current version of this script, so running it overwrites them with a different model whose accuracy may differ from 89.3%. It needs TensorFlow, which is not in `requirements.txt`.
 
 ```bash
 python train_model.py
